@@ -1,0 +1,6 @@
+{
+  "name": "هم‌خرج",
+  "description": "مدیریت و تقسیم هوشمند هزینه‌های گروهی، سفر، خوابگاه و ساختمان با الگوریتم کمینه‌سازی تسویه، تاریخ شمسی و اشتراک‌گذاری بدون سرور.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

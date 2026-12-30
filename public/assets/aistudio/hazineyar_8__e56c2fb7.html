@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>هزینه‌یار</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0b1220;--p:#152238;--line:#293b54;--txt:#edf4ff;--muted:#91a2bc;--g:#39d6a0;--r:#ff7180;--gold:#f2c96d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1d3b50,transparent 34%),var(--bg);color:var(--txt);font-family:Vazirmatn,Tahoma,sans-serif}.app{max-width:1100px;margin:auto;padding:20px 14px 50px}.top,.brand,.actions,.herohead,.head,.tx,.txleft{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{flex-wrap:wrap;position:relative;z-index:2}.actions{flex-wrap:wrap}.actions .pill{white-space:nowrap}.brand{justify-content:flex-start}.logo{background:linear-gradient(135deg,#39d6a0,#168b79);padding:12px;border-radius:15px;font-size:23px}.brand h1{font-size:20px;margin:0}.muted,small{color:var(--muted);font-size:11px}.pill,.btn,.tab{border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#17263d;color:var(--txt);font:inherit;font-size:12px}.hero{margin:20px 0;background:linear-gradient(120deg,#153b3c,#17314a 60%,#26334d);border:1px solid #2b5b5a;border-radius:23px;padding:23px}.eyebrow{font-size:12px;color:#a3efd5}.balance{font-size:clamp(28px,5vw,42px);font-weight:900;margin:8px 0;direction:ltr;text-align:right}.heroactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.primary{background:var(--g);color:#08251d;border:0;font-weight:800}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.stat,.panel{background:linear-gradient(145deg,#17243a,#111b2d);border:1px solid var(--line);border-radius:17px;padding:16px}.stat label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:7px}.green{color:var(--g)}.red{color:var(--r)}.gold{color:var(--gold)}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.panel{margin-bottom:14px}.head{margin-bottom:14px}.head h2{font-size:14px;margin:0}.smallbtn{background:none;color:var(--muted);border:0;font:inherit;font-size:11px}.transactions{display:grid;gap:8px}.tx{background:#0e192a;border:1px solid #25364e;border-radius:12px;padding:10px}.txleft{justify-content:flex-start}.ico{background:#1b3040;border-radius:10px;padding:9px}.txname{font-size:12px;font-weight:700}.txdate{font-size:10px;color:var(--muted)}.amount{direction:ltr;white-space:nowrap;font-size:12px;font-weight:800}.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}.market{display:grid;grid-template-columns:1fr 1fr;gap:9px}.asset{background:#0d1728;border:1px solid #25364e;border-radius:12px;padding:11px}.assetname{font-size:11px;color:#c5d2e4}.price{font-weight:800;margin:7px 0}.asset input{margin-top:5px}input,select{width:100%;padding:10px;border:1px solid #2b3c55;border-radius:10px;background:#0b1525;color:var(--txt);font:inherit;font-size:12px;outline:none}input:focus,select:focus{border-color:var(--g)}.note{font-size:10px;color:var(--muted);line-height:1.9;margin-top:10px}.progress{height:8px;background:#091322;border-radius:10px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#2bd39b,#79e5c1)}.chart{height:110px;display:flex;align-items:end;gap:10px}.barwrap{flex:1;height:100%;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:5px}.bar{width:22px;background:linear-gradient(#42d7a5,#1c7d72);border-radius:6px 6px 2px 2px;min-height:3px}.barlabel{font-size:9px;color:var(--muted)}.modalback{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:15px;z-index:9999;overflow-y:auto;overscroll-behavior:contain}.modalback.show{display:flex}.modal{width:min(450px,100%);max-height:calc(100dvh - 30px);overflow-y:auto;overscroll-behavior:contain;background:#152238;border:1px solid #354760;border-radius:18px;padding:19px;margin:auto;position:relative}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.full{grid-column:1/-1}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d8fff0;color:#073c2b;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;font-size:12px}.toast.show{opacity:1}.footer{text-align:center;color:#64758e;font-size:10px;margin-top:15px}@media(max-width:720px){.cards{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.top{align-items:flex-start}.actions{width:100%;justify-content:flex-start}.actions .pill{display:inline-flex;font-size:10px;padding:7px 9px}.brand{width:100%}}
+@media(max-width:390px){.actions{gap:6px}.actions .pill{font-size:9px;padding:6px 7px}.brand h1{font-size:18px}}@media(max-width:420px){.app{padding:13px 10px}.form{grid-template-columns:1fr}.full{grid-column:auto}.stat{padding:12px}.stat strong{font-size:16px}}
+
+:root{--bg:#050505;--txt:#fff9df;--muted:#b3a982;--line:#51451b;--g:#ffe34d;--r:#ff7b72;--gold:#ffd43b}
+body{background:radial-gradient(circle at 85% -5%,#332900 0,transparent 34%),radial-gradient(circle at 0 55%,#191400 0,transparent 30%),#050505;color:var(--txt)}
+.logo{background:linear-gradient(135deg,#fff06a,#c58b00);color:#171000;box-shadow:0 0 22px #ffd70055}
+.hero{background:linear-gradient(115deg,#171300,#26200a 55%,#16130a);border-color:#806719;box-shadow:0 12px 45px #0009,0 0 22px #ffcf2430}
+.eyebrow{color:#ffe66a}.primary{background:linear-gradient(135deg,#fff06a,#e5ae00);color:#1b1500;box-shadow:0 4px 18px #f5c40030}
+.pill,.btn,.tab{border-color:#51451b;background:#171407;color:#fff4c2}
+.stat,.panel{background:linear-gradient(145deg,#17150d,#0e0d08);border-color:#403718;box-shadow:0 8px 26px #0005}
+.stat label,.muted,.note,small{color:#b6aa7c}
+.market .asset{background:linear-gradient(145deg,#171407,#0b0a06);border-color:#4b3d15}
+.assetname{color:#e8dcae}.price{color:#ffe15a;text-shadow:0 0 14px #f5cb3a30}
+input,select{background:#090806;border-color:#51451b;color:#fff4c8}
+input:focus,select:focus{border-color:#ffe34d;box-shadow:0 0 0 2px #ffe34d20}
+.tx{background:#0b0a06;border-color:#393014}.ico{background:#28200a}
+.progress{background:#090806}.progress span,.bar{background:linear-gradient(#fff06a,#c58b00)}
+.bar{box-shadow:0 0 12px #f2c52a40}
+.modal{background:#151207;border-color:#5a491a}
+.note a{color:#ffe15a}
+.price-status{font-size:11px;color:#c5b77f;margin:-5px 0 12px;min-height:18px}
+.asset .change{font-size:10px;margin-top:3px}
+/* Light theme removed: HazineYar always uses the black neon interface. */
+:root{--accent:#ffe34d;--accent-deep:#b98a00;--accent-glow:rgba(255,227,77,.30);--accent-soft:#2b2408}
+body{background:radial-gradient(ellipse at 82% -8%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 36%),radial-gradient(ellipse at 5% 55%,#111 0,transparent 35%),#050505!important;color:#fff9df}
+.logo{background:linear-gradient(135deg,var(--accent),var(--accent-deep))!important;box-shadow:0 0 22px var(--accent-glow)}
+.hero{border-color:color-mix(in srgb,var(--accent) 45%,#202020)!important;box-shadow:0 12px 40px #0009,0 0 22px var(--accent-glow)!important}
+.primary{background:linear-gradient(135deg,var(--accent),var(--accent-deep))!important;color:#111!important;box-shadow:0 4px 18px var(--accent-glow)!important}
+.price{color:var(--accent)!important;text-shadow:0 0 14px var(--accent-glow)!important}
+input:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent-glow)!important}
+.progress span,.bar{background:linear-gradient(90deg,var(--accent),var(--accent-deep))!important}
+.bar{box-shadow:0 0 12px var(--accent-glow)!important}
+.modal{background:#111!important;border-color:color-mix(in srgb,var(--accent) 30%,#333)!important}
+.settings-list .field{min-width:0}
+
+/* Unified neon accent controls; layout remains unchanged */
+.pill:focus-visible,.btn:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.settings-list .field{padding:12px;border:1px solid #292929;border-radius:13px;background:#0b0b0b}
+.settings-list .field label{color:#e9dfb6;font-weight:700}
+.settings-list select{border-color:color-mix(in srgb,var(--accent) 35%,#333);background:#080808;color:#fff8d8}
+.settings-list select:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.settings-list .note{margin-bottom:0}
+body{background:radial-gradient(ellipse at 82% -8%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 36%),radial-gradient(ellipse at 5% 55%,#111 0,transparent 35%),#050505!important;color:#fff9df!important}
+
+/* Stable settings dialog and accent-aware controls */
+.modalback{z-index:10000!important;isolation:isolate;backdrop-filter:blur(5px)}
+.modalback .modal{max-height:min(82dvh,720px);overflow:auto;width:min(470px,calc(100vw - 24px));margin:auto;box-shadow:0 24px 80px #000b;border-color:var(--accent)!important}
+.modalback .head{position:sticky;top:0;background:#111;z-index:2;padding:4px 0 12px;border-bottom:1px solid #292929}
+.modalback .head .smallbtn{width:36px;height:36px;border:1px solid #333;border-radius:10px;color:#fff;cursor:pointer;flex:0 0 auto}
+.settings-list{display:grid;gap:12px;min-width:0}
+.settings-list .field,.settings-actions{min-width:0}
+.settings-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.settings-actions .btn{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.settings-actions .danger{grid-column:1/-1}
+.pill,.btn,.tab,.smallbtn{transition:border-color .18s,box-shadow .18s,background .18s,color .18s}
+.pill:hover,.btn:not(.primary):hover,.tab:hover,.smallbtn:hover{border-color:var(--accent)!important;box-shadow:0 0 12px var(--accent-glow)}
+.primary{color:#090909!important}
+body.dialog-open{overflow:hidden}
+@media(max-width:480px){.modalback{padding:10px;align-items:center}.modalback .modal{max-height:calc(100dvh - 20px);padding:15px}.settings-actions{grid-template-columns:1fr}.settings-actions .danger{grid-column:auto}}
+
+/* HazineYar polished neon themes: every interactive accent follows the selected palette. */
+:root{--accent:#ffe34d;--accent-deep:#b98a00;--accent-glow:rgba(255,227,77,.30);--accent-soft:#2b2408}
+body{background:radial-gradient(ellipse at 82% -8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 36%),radial-gradient(ellipse at 5% 55%,#101010 0,transparent 35%),#050505!important;color:#fff9df}
+.logo{background:linear-gradient(135deg,var(--accent),var(--accent-deep))!important;box-shadow:0 0 24px var(--accent-glow)!important}
+.hero{background:linear-gradient(115deg,var(--accent-soft),#101010 58%,#090909)!important;border-color:color-mix(in srgb,var(--accent) 48%,#242424)!important;box-shadow:0 12px 40px #0009,0 0 26px var(--accent-glow)!important}
+.eyebrow,.price,.gold{color:var(--accent)!important}.primary{background:linear-gradient(135deg,var(--accent),var(--accent-deep))!important;color:#090909!important;border:1px solid var(--accent)!important;box-shadow:0 5px 20px var(--accent-glow)!important}
+.pill,.btn:not(.primary),.tab,.smallbtn{border-color:color-mix(in srgb,var(--accent) 42%,#343434)!important;color:var(--accent)!important;background:color-mix(in srgb,var(--accent-soft) 42%,#0b0b0b)!important}
+.pill:hover,.btn:hover,.tab:hover,.smallbtn:hover{border-color:var(--accent)!important;box-shadow:0 0 14px var(--accent-glow)!important}
+input:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent-glow)!important}
+.progress span,.bar{background:linear-gradient(90deg,var(--accent),var(--accent-deep))!important;box-shadow:0 0 12px var(--accent-glow)!important}
+.stat,.panel{border-color:color-mix(in srgb,var(--accent) 22%,#303030)!important}
+.modalback{z-index:10000!important;backdrop-filter:blur(6px)}.modalback .modal{border-color:color-mix(in srgb,var(--accent) 48%,#333)!important;box-shadow:0 24px 80px #000c,0 0 22px var(--accent-glow)!important}
+.settings-list .field{background:#0b0b0b!important;border-color:color-mix(in srgb,var(--accent) 24%,#333)!important}.settings-list .field label{color:var(--accent)!important}.settings-list select{color:#fff!important;border-color:color-mix(in srgb,var(--accent) 42%,#333)!important}
+
+/* Final unified palette layer: no legacy yellow accents may survive another theme. */
+:root{
+ --accent:#39f5a5;--accent-deep:#07945c;--accent-glow:rgba(57,245,165,.28);--accent-soft:#08291c;
+ --accent-border:color-mix(in srgb,var(--accent) 38%,#303030);
+ --accent-text:var(--accent);--surface:#0b0b0b;--surface-raised:#111;
+}
+:root[data-accent="yellow"]{--accent:#ffe34d;--accent-deep:#b98a00;--accent-glow:rgba(255,227,77,.30);--accent-soft:#2b2408}
+:root[data-accent="green"]{--accent:#39f5a5;--accent-deep:#07945c;--accent-glow:rgba(57,245,165,.28);--accent-soft:#08291c}
+:root[data-accent="blue"]{--accent:#42baff;--accent-deep:#0878c5;--accent-glow:rgba(66,186,255,.30);--accent-soft:#081f32}
+body{color:#f2f5f4!important;background:radial-gradient(ellipse at 82% -8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 36%),radial-gradient(ellipse at 5% 55%,#101010 0,transparent 35%),#050505!important}
+/* Accent text */
+.eyebrow,.gold,.price,.assetname,.settings-list .field label,.note a{color:var(--accent)!important}
+/* Accent borders and focus rings */
+.hero,.stat,.panel,.tx,.asset,.modal,.settings-list .field,.pill,.btn,.tab,.smallbtn,input,select{border-color:var(--accent-border)!important}
+input:focus,select:focus,.settings-list select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent-glow)!important}
+/* Accent backgrounds, gradients and glow */
+.logo{background:linear-gradient(135deg,var(--accent),var(--accent-deep))!important;color:#07110d!important;box-shadow:0 0 22px var(--accent-glow)!important}
+.hero{background:linear-gradient(115deg,var(--accent-soft),#101010 58%,#090909)!important;box-shadow:0 12px 40px #0009,0 0 24px var(--accent-glow)!important}
+.primary{background:linear-gradient(135deg,var(--accent),var(--accent-deep))!important;color:#07110d!important;border-color:var(--accent)!important;box-shadow:0 5px 20px var(--accent-glow)!important}
+.pill,.btn:not(.primary),.tab,.smallbtn{background:color-mix(in srgb,var(--accent-soft) 35%,#0b0b0b)!important;color:var(--accent)!important}
+.progress span,.bar{background:linear-gradient(90deg,var(--accent),var(--accent-deep))!important;box-shadow:0 0 12px var(--accent-glow)!important}
+.settings-list .field{background:#0b0b0b!important}
+.settings-list select{background:#080808!important;color:#f2f5f4!important}
+/* Keep ordinary content neutral rather than accidentally inheriting old gold tones. */
+.stat label,.muted,small,.note,.txdate,.assetname,.empty,.barlabel{color:#a8b0ad!important}
+.price,.gold,.eyebrow,.settings-list .field label{color:var(--accent)!important}
+.toast{border:1px solid var(--accent);box-shadow:0 0 16px var(--accent-glow)}
+
+</style></head><body><div class="app">
+<header class="top"><div class="brand"><div class="logo">💰</div><div><h1>هزینه‌یار</h1><small>مدیریت هوشمند دخل و خرج</small></div></div><div class="actions"><span class="pill" id="today"></span><button class="pill" onclick="openSettings()">⚙️ تنظیمات</button><button class="pill" onclick="backup()">⬇ پشتیبان</button></div></header>
+<section class="hero"><div class="herohead"><div><div class="eyebrow">موجودی خالص ثبت‌شده</div><div class="balance" id="balance">۰ تومان</div><small>مجموع درآمد منهای هزینه‌ها</small></div><div style="font-size:40px">📊</div></div><div class="heroactions"><button class="btn primary" onclick="openForm('income')">＋ ثبت درآمد</button><button class="btn" onclick="openForm('expense')">－ ثبت هزینه</button><button class="btn primary" onclick="openSaving()">💰 ثبت پس‌انداز</button><button class="btn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">📈 بازار</button></div></section>
+<section class="cards"><div class="stat"><label>📥 مجموع درآمد</label><strong class="green" id="income">۰</strong></div><div class="stat"><label>📤 مجموع هزینه</label><strong class="red" id="expense">۰</strong></div><div class="stat"><label>🧾 تراکنش‌ها</label><strong id="count">۰</strong></div><div class="stat"><label>🎯 بودجه ماهانه</label><strong class="gold" id="budget">ثبت نشده</strong></div></section>
+<div class="layout"><main><section class="panel"><div class="head"><h2>📋 تراکنش‌های اخیر</h2><button class="smallbtn" onclick="clearAll()">پاک‌کردن همه</button></div><div class="transactions" id="transactions"></div></section><section class="panel"><div class="head"><h2>💰 پس‌اندازهای ثبت‌شده</h2><button class="smallbtn" onclick="openSaving()">＋ افزودن پس‌انداز</button></div><div class="stat"><label>مجموع پس‌انداز</label><strong class="green" id="savingsTotal">۰ تومان</strong></div><div class="transactions" id="savingsList"></div></section><section class="panel"><div class="head"><h2>📉 روند هزینه‌ها</h2><span class="muted">۶ ماه اخیر</span></div><div class="chart" id="chart"></div></section></main>
+<aside><section class="panel"><div class="head"><h2>🎯 برنامه بودجه</h2><button class="smallbtn" onclick="setBudget()">تنظیم بودجه</button></div><div class="muted" id="budgetText">بودجه ماهانه‌ات را مشخص کن.</div><div id="budgetView"></div></section>
+<section class="panel" id="market"><div class="head"><h2>📈 نرخ ارز و طلا</h2><button class="btn primary" id="refreshPrices" onclick="fetchPrices()">↻ به‌روزرسانی</button></div><div class="price-status" id="priceStatus">در حال دریافت قیمت‌ها…</div><div class="market" id="marketGrid"></div><div class="note">نرخ‌ها از داده‌های عمومی بازار ایران دریافت می‌شوند و معمولاً هر ۳۰ دقیقه به‌روزرسانی می‌شوند. قیمت‌ها ممکن است با بازار لحظه‌ای اختلاف داشته باشند؛ پیش از هر تصمیمی آن‌ها را با منبع بازار تطبیق بده. منبع: <a href="https://iran-market.github.io/docs/" target="_blank" rel="noopener">Iran Market Data</a>. واحد قیمت‌ها تومان است.</div></section>
+<section class="panel"><div class="head"><h2>🧠 تحلیل مالی هوشمند</h2><span class="muted">بر اساس تراکنش‌های ثبت‌شده</span></div><div id="analysis" class="analysis-grid"><div class="empty">با ثبت چند تراکنش، تحلیل مالی نمایش داده می‌شود.</div></div></section></aside></div><div class="footer">هزینه‌یار • اطلاعات فقط در همین مرورگر ذخیره می‌شود.</div></div>
+<div class="modalback" id="modal"><div class="modal"><div class="head"><h2 id="modalTitle">ثبت تراکنش</h2><button class="smallbtn" onclick="closeForm()">✕</button></div><div class="form"><div class="field"><label>نوع</label><select id="type"><option value="income">درآمد</option><option value="expense">هزینه</option></select></div><div class="field"><label>مبلغ (تومان)</label><input id="amount" type="number" min="1" placeholder="مثلاً ۵۰۰۰۰۰"></div><div class="field"><label>دسته‌بندی</label><select id="category"><option>حقوق و دستمزد</option><option>خرید</option><option>خوراک</option><option>حمل‌ونقل</option><option>آموزش</option><option>تفریح</option><option>قبض و خدمات</option><option>پس‌انداز</option><option>هدیه</option><option>سایر</option></select></div><div class="field"><label>توضیحات</label><input id="description" placeholder="اختیاری"></div><div class="field full"><button class="btn primary" style="width:100%" onclick="saveTx()">ذخیره تراکنش</button></div></div></div></div><div class="modalback" id="savingModal"><div class="modal"><div class="head"><h2>💰 ثبت پس‌انداز</h2><button class="smallbtn" onclick="closeSaving()">✕</button></div><div class="form"><div class="field full"><label>عنوان پس‌انداز</label><input id="savingName" maxlength="70" placeholder="مثلاً پس‌انداز ماهانه"></div><div class="field"><label>مبلغ (تومان)</label><input id="savingAmount" type="number" min="1" placeholder="مثلاً ۵۰۰۰۰۰"></div><div class="field"><label>هدف (اختیاری)</label><input id="savingGoal" maxlength="70" placeholder="مثلاً خرید لپ‌تاپ"></div><div class="field full"><button class="btn primary" style="width:100%" onclick="saveSaving()">ثبت پس‌انداز</button></div></div></div></div><div class="modalback" id="settingsModal"><div class="modal"><div class="head"><h2>⚙️ تنظیمات هزینه‌یار</h2><button class="smallbtn" onclick="closeSettings()">✕</button></div><div class="settings-list">
+<div class="field"><label>رنگ‌بندی نئون برنامه</label><select id="accentColor" onchange="applyAccent(this.value)"><option value="yellow">🟡 زرد نئون</option><option value="green">🟢 سبز نئون</option><option value="blue">🔵 آبی نئون</option></select><p class="note">پس‌زمینه همیشه مشکی می‌ماند؛ فقط رنگ تأکیدی و درخشش رابط تغییر می‌کند.</p></div>
+<div class="field"><label>زبان برنامه / Language</label><select id="appLanguage" onchange="setLanguage(this.value)"><option value="fa">فارسی</option><option value="en">English</option></select></div>
+<div class="field"><label>بازه به‌روزرسانی خودکار قیمت‌ها</label><select id="refreshInterval" onchange="setRefreshInterval(this.value)"><option value="15">هر ۱۵ دقیقه</option><option value="30">هر ۳۰ دقیقه</option><option value="60">هر ۶۰ دقیقه</option><option value="0">فقط دستی</option></select></div>
+<div class="settings-actions"><button class="btn" onclick="backup()">⬇ دریافت نسخه پشتیبان</button><button class="btn" onclick="$('importFile').click()">⬆ بازیابی نسخه پشتیبان</button><input id="importFile" type="file" accept="application/json,.json" hidden onchange="restoreBackup(this.files[0])"><button class="btn danger" onclick="resetApp()">🗑 پاک‌کردن همه اطلاعات</button></div>
+<p class="note">اطلاعات مالی در حافظه همین مرورگر ذخیره می‌شود. با پاک‌کردن داده‌های مرورگر ممکن است اطلاعات از دست برود؛ بهتر است گاهی نسخه پشتیبان بگیری.</p>
+</div></div></div><div class="toast" id="toast"></div>
+<script>
+// One-time migration: make the requested first-run defaults effective for existing installations too.
+if(!localStorage.getItem('hazineyar_palette_language_v2')){
+ localStorage.setItem('hazineyar_accent','green');
+ localStorage.setItem('hazineyar_language','fa');
+ localStorage.setItem('hazineyar_palette_language_v2','1');
+}
+let currentLang=localStorage.getItem('hazineyar_language')==='en'?'en':'fa';
+const $=id=>document.getElementById(id),locale=()=>currentLang==='en'?'en-US':'fa-IR',nf=n=>new Intl.NumberFormat(locale()).format(n||0),fmt=n=>nf(Math.round(n||0))+(currentLang==='en'?' toman':' تومان'),dateFmt=d=>new Date(d).toLocaleDateString(locale());
+let db;try{db=JSON.parse(localStorage.getItem('hazineyar_data')||'{"transactions":[],"budget":0,"market":{}}');if(!db||!Array.isArray(db.transactions))throw new Error('invalid');db.budget=Number(db.budget)||0;db.market=db.market||{};db.savings=Array.isArray(db.savings)?db.savings:[]}catch(e){db={transactions:[],budget:0,market:{},savings:[]}}
+const assets=[
+ ['🇺🇸','دلار آمریکا','USD_IRR_FREE'],['🇪🇺','یورو','EUR_IRR_FREE'],['🇬🇧','پوند انگلیس','GBP_IRR_FREE'],['🇦🇪','درهم امارات','AED_IRR_FREE'],
+ ['🟡','طلای ۱۸ عیار','GOLD_18K_IRR'],['✨','طلای ۲۴ عیار','GOLD_24K_IRR'],['🪙','سکه امامی','COIN_EMAMI_IRR'],['🪙','بهار آزادی','COIN_BAHAR_IRR'],['🪙','نیم‌سکه','COIN_HALF_IRR'],['🪙','ربع‌سکه','COIN_QUARTER_IRR']
+];
+let livePrices={};try{livePrices=JSON.parse(localStorage.getItem('hazineyar_live_prices')||'{}')||{}}catch(e){livePrices={}}
+let priceUpdated=localStorage.getItem('hazineyar_price_updated')||'';if(priceUpdated)$('priceStatus').textContent=(currentLang==='en'?'Last saved update: ':'آخرین به‌روزرسانی ذخیره‌شده: ')+new Date(priceUpdated).toLocaleString(locale());
+function save(){localStorage.setItem('hazineyar_data',JSON.stringify(db));render()}
+function total(){return db.transactions.reduce((a,t)=>{a[t.type]+=t.amount;return a},{income:0,expense:0})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let t=total(),bal=t.income-t.expense;$('balance').textContent=fmt(bal);$('income').textContent=fmt(t.income);$('expense').textContent=fmt(t.expense);$('count').textContent=nf(db.transactions.length);$('budget').textContent=db.budget?fmt(db.budget):'ثبت نشده';
+$('transactions').innerHTML=db.transactions.length?db.transactions.slice().reverse().slice(0,15).map(x=>`<div class="tx"><div class="txleft"><span class="ico">${x.type==='income'?'📥':(x.purchase?'🛍':'📤')}</span><div><div class="txname">${x.purchase?esc(x.itemName||'خرید'):esc(x.category)}${x.description?' · '+esc(x.description):''}</div><div class="txdate">${esc(x.date)}${x.purchase?' · '+esc(x.category):''}</div></div></div><div style="display:flex;align-items:center;gap:5px"><b class="amount ${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'}${nf(x.amount)}</b><button class="smallbtn" onclick="removeTx(${x.id})">✕</button></div></div>`).join(''):'<div class="empty">هنوز تراکنشی ثبت نکردی.<br>از دکمه‌های بالا شروع کن.</div>';
+const savings=Array.isArray(db.savings)?db.savings:[],sumSavings=savings.reduce((a,x)=>a+Number(x.amount||0),0);
+$('savingsTotal').textContent=fmt(sumSavings);
+$('savingsList').innerHTML=savings.length?savings.slice().reverse().map(x=>`<div class="tx"><div class="txleft"><span class="ico">💰</span><div><div class="txname">${esc(x.name)}</div><div class="txdate">${esc(x.date)}${x.goal?' · '+esc(x.goal):''}</div></div></div><div style="display:flex;align-items:center;gap:5px"><b class="amount green">+${nf(x.amount)}</b><button class="smallbtn" onclick="removeSaving(${x.id})">✕</button></div></div>`).join(''):'<div class="empty">هنوز پس‌اندازی ثبت نکرده‌ای.</div>';
+renderBudget(t);renderMarket();renderAnalysis(t);renderChart()}
+function openForm(type){$('type').value=type;$('modalTitle').textContent=type==='income'?'ثبت درآمد':'ثبت هزینه';$('amount').value='';$('description').value='';$('modal').classList.add('show');document.body.classList.add('dialog-open')}function closeForm(){$('modal').classList.remove('show');if(!$('settingsModal').classList.contains('show')&&!$('savingModal').classList.contains('show'))document.body.classList.remove('dialog-open')}
+function saveTx(){let amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return toast(currentLang==='en'?'Enter a valid amount':'مبلغ معتبر وارد کن');db.transactions.push({id:Date.now(),type:$('type').value,amount,category:$('category').value,description:$('description').value.trim(),date:new Date().toLocaleDateString(locale())});save();closeForm();toast('تراکنش ذخیره شد')}
+function openSaving(){$('savingName').value='';$('savingAmount').value='';$('savingGoal').value='';$('savingModal').classList.add('show');document.body.classList.add('dialog-open')}
+function closeSaving(){$('savingModal').classList.remove('show');if(!$('settingsModal').classList.contains('show')&&!$('modal').classList.contains('show'))document.body.classList.remove('dialog-open')}
+function saveSaving(){const name=$('savingName').value.trim(),amount=Number($('savingAmount').value);if(!name)return toast(currentLang==='en'?'Enter a savings title':'عنوان پس‌انداز را وارد کن');if(!Number.isFinite(amount)||amount<=0)return toast(currentLang==='en'?'Enter a valid amount':'مبلغ معتبر وارد کن');db.savings=db.savings||[];db.savings.push({id:Date.now(),name,amount,goal:$('savingGoal').value.trim(),date:new Date().toLocaleDateString(locale())});save();closeSaving();toast(currentLang==='en'?'Savings saved':'پس‌انداز ثبت شد')}
+function removeSaving(id){db.savings=(db.savings||[]).filter(x=>x.id!==id);save();toast(currentLang==='en'?'Savings entry deleted':'رکورد پس‌انداز حذف شد')}
+function removeTx(id){db.transactions=db.transactions.filter(x=>x.id!==id);save();toast('حذف شد')}function clearAll(){if(confirm(currentLang==='en'?'Delete all transactions?':'همه تراکنش‌ها پاک شوند؟')){db.transactions=[];save()}}
+function setBudget(){let v=prompt(currentLang==='en'?'Enter your monthly budget in toman:':'بودجه ماهانه را به تومان وارد کن:',db.budget||'');if(v===null)return;v=Number(v);if(!Number.isFinite(v)||v<0)return toast(currentLang==='en'?'Enter a valid number':'عدد معتبر وارد کن');db.budget=v;save();toast('بودجه ذخیره شد')}
+function renderBudget(t){if(!db.budget){$('budgetText').textContent=currentLang==='en'?'Set your monthly budget.':'بودجه ماهانه‌ات را مشخص کن.';$('budgetView').innerHTML='';return}let p=Math.min(100,t.expense/db.budget*100);$('budgetText').textContent=currentLang==='en'?`${fmt(t.expense)} of ${fmt(db.budget)} used (${nf(Math.round(p))}%)`:`${fmt(t.expense)} از ${fmt(db.budget)} مصرف شده (${nf(Math.round(p))}٪)`;$('budgetView').innerHTML=`<div class="progress"><span style="width:${p}%"></span></div><div class="muted">${currentLang==='en'?(t.expense>db.budget?'You exceeded the set budget.':'Remaining: '+fmt(db.budget-t.expense)):(t.expense>db.budget?'از بودجه تعیین‌شده عبور کرده‌ای.':'باقی‌مانده: '+fmt(db.budget-t.expense))}</div>`}
+function renderMarket(){
+ $('marketGrid').innerHTML=assets.map(([icon,name,symbol])=>{
+  const row=livePrices[symbol], manual=db.market[symbol];
+  const value=row&&row.price?row.price:manual;
+  const stale=row&&row.stale;
+  const change=row&&typeof row.change_pct==='number'?row.change_pct:null;
+  const changeHtml=change===null?'':`<div class="change ${change>=0?'green':'red'}">${change>0?'▲':change<0?'▼':'•'} ${nf(Math.abs(change))}٪ نسبت به نرخ قبلی</div>`;
+  return `<div class="asset"><div class="assetname">${icon} ${name}</div><div class="price">${value?nf(value)+' تومان':'دریافت نشد'}</div>${changeHtml}<div class="muted" style="font-size:9px;margin-top:3px">${row?(stale?'⚠ نرخ قدیمی':'● داده بازار'):'قیمت در دسترس نیست'}</div></div>`;
+ }).join('');
+ if(priceUpdated&&!$('priceStatus').textContent){let d=new Date(priceUpdated);$('priceStatus').textContent=(currentLang==='en'?'Last updated: ':'آخرین دریافت: ')+d.toLocaleString(locale())}
+}
+async function fetchPrices(){
+ const btn=$('refreshPrices');if(btn){btn.disabled=true;btn.textContent=currentLang==='en'?'Loading…':'در حال دریافت…'}
+ $('priceStatus').textContent=currentLang==='en'?'Connecting to market data…':'در حال اتصال به منبع قیمت‌ها…';
+ const primary='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest-toman.json';
+ const backup='https://cdn.jsdelivr.net/gh/iran-market/iran-market.github.io@main/data/latest-toman.json';
+ const fallback='https://nerkhara.com/api/v1/latest.json';
+ const wanted=new Set(assets.map(a=>a[2]));let fresh=null,lastError=null,sourceName='';
+ // Primary public feed; no account, token or API key is required from the user.
+ for(const url of [primary,backup]){
+  try{const res=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('HTTP '+res.status);const payload=await res.json();
+   const cats=payload?.data?.categories;if(!cats)throw new Error('Invalid market payload');
+   const rows=Object.values(cats).flat();const map={};
+   rows.forEach(row=>{if(wanted.has(row.symbol)&&Number.isFinite(Number(row.price)))map[row.symbol]={...row,price:Number(row.price),stale:!!row.stale,source:row.source||'Iran Market Data'}});
+   if(Object.keys(map).length<4)throw new Error('Incomplete market payload');
+   fresh=map;sourceName='Iran Market Data';priceUpdated=payload.data.generated_at||payload.meta?.published_at||new Date().toISOString();break;
+  }catch(e){lastError=e}
+ }
+ // Independent no-key fallback. Values from this endpoint are also in toman (IRT).
+ if(!fresh){
+  try{const res=await fetch(fallback,{cache:'no-store',headers:{'Accept':'application/json'}});if(!res.ok)throw new Error('HTTP '+res.status);const payload=await res.json();
+   const rows=Array.isArray(payload.items)?payload.items:(Array.isArray(payload.data)?payload.data:[]);
+   const ids={USD_IRR_FREE:'usd',EUR_IRR_FREE:'eur',GBP_IRR_FREE:'gbp',AED_IRR_FREE:'aed',GOLD_18K_IRR:'gold-18k',GOLD_24K_IRR:'gold-24k',COIN_EMAMI_IRR:'coin-emami',COIN_BAHAR_IRR:'coin-bahar-azadi',COIN_HALF_IRR:'coin-half',COIN_QUARTER_IRR:'coin-quarter'};
+   const map={};for(const [symbol,id] of Object.entries(ids)){const row=rows.find(x=>x.id===id||x.symbol===id);if(row&&Number.isFinite(Number(row.price)))map[symbol]={...row,price:Number(row.price),stale:!!row.stale,change_pct:row.change_pct??null,source:'NerkhAra'};}
+   if(Object.keys(map).length<3)throw new Error('Incomplete fallback payload');fresh=map;sourceName='NerkhAra';
+   const first=rows.find(x=>x.updated_utc||x.updated_at);priceUpdated=first?.updated_utc||first?.updated_at||new Date().toISOString();
+  }catch(e){lastError=e}
+ }
+ if(fresh){
+  livePrices=fresh;localStorage.setItem('hazineyar_live_prices',JSON.stringify(livePrices));localStorage.setItem('hazineyar_price_updated',priceUpdated);localStorage.setItem('hazineyar_price_source',sourceName);renderMarket();
+  $('priceStatus').textContent=(currentLang==='en'?'Updated from ':'به‌روزرسانی از منبع ')+sourceName+' • '+new Date(priceUpdated).toLocaleString(locale())+(currentLang==='en'?' • stale rates are marked.':' • نرخ‌های قدیمی با هشدار مشخص می‌شوند.');
+ }else{
+  renderMarket();$('priceStatus').textContent=currentLang==='en'?'Live connection failed. Showing the last saved prices, if available.':'اتصال به منابع قیمت برقرار نشد؛ آخرین قیمت ذخیره‌شده نمایش داده می‌شود.';
+ }
+ if(btn){btn.disabled=false;btn.textContent=currentLang==='en'?'↻ Refresh':'↻ به‌روزرسانی'}
+}
+
+function renderAnalysis(t){
+ const now=new Date(),monthStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+ const monthTx=db.transactions.filter(x=>x.id>=monthStart);
+ const mIncome=monthTx.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0);
+ const mExpense=monthTx.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+ const expenses=monthTx.filter(x=>x.type==='expense');
+ const cats={};expenses.forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);
+ const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+ const days=Math.max(1,now.getDate());
+ const daily=mExpense/days;
+ const savings=mIncome?Math.round((mIncome-mExpense)/mIncome*100):0;
+ const budgetText=currentLang==='en'?(db.budget?(mExpense>db.budget?'You exceeded your monthly budget.':'You are within your monthly budget.'):'Set a monthly budget for a more useful comparison.'):(db.budget?(mExpense>db.budget?'از بودجه ماهانه عبور کرده‌ای.':'در محدوده بودجه ماهانه هستی.'):'برای مقایسه دقیق‌تر، بودجه ماهانه را تنظیم کن.');
+ const savedTotal=(db.savings||[]).reduce((a,x)=>a+Number(x.amount||0),0);
+ const cards=[
+  ['مجموع پس‌انداز',fmt(savedTotal),'green'],
+  ['درآمد این ماه',fmt(mIncome),'green'],
+  ['هزینه این ماه',fmt(mExpense),'red'],
+  ['میانگین هزینه روزانه',fmt(daily),''],
+  ['نرخ پس‌انداز ماه',nf(savings)+'٪',savings>=0?'green':'red'],
+  ['بیشترین دسته هزینه',top?esc(top[0]):'—',''],
+  ['مبلغ آن دسته',top?fmt(top[1]):'—',''],
+  ['تراز این ماه',fmt(mIncome-mExpense),(mIncome-mExpense)>=0?'green':'red'],
+  ['تعداد تراکنش این ماه',nf(monthTx.length),'']
+ ];
+ $('analysis').innerHTML=cards.map(([k,v,c])=>`<div class="analysis-card"><div class="k">${k}</div><div class="v ${c}">${v}</div></div>`).join('')+
+ `<div class="analysis-card wide"><div class="k">${currentLang==='en'?'Assessment':'ارزیابی'}</div><div class="v">${budgetText}</div><div class="note">${currentLang==='en'?'This analysis is based only on transactions recorded in HazineYar. Verify important financial information against your actual accounts.':'این تحلیل فقط بر اساس تراکنش‌هایی است که در هزینه‌یار ثبت کرده‌ای؛ برای تصمیم‌گیری مالی مهم، اطلاعات را با وضعیت واقعی حسابت تطبیق بده.'}</div></div>`;
+}
+function openSettings(){closeForm();closeSaving();$('accentColor').value=localStorage.getItem('hazineyar_accent')||'green';$('appLanguage').value=localStorage.getItem('hazineyar_language')||'fa';$('refreshInterval').value=String(localStorage.getItem('hazineyar_refresh_interval')||'30');$('settingsModal').classList.add('show');document.body.classList.add('dialog-open')}
+function closeSettings(){$('settingsModal').classList.remove('show');if(!$('modal').classList.contains('show')&&!$('savingModal').classList.contains('show'))document.body.classList.remove('dialog-open')}
+let refreshTimer=null;
+function setRefreshInterval(value){localStorage.setItem('hazineyar_refresh_interval',String(value));if(refreshTimer)clearInterval(refreshTimer);refreshTimer=null;if(Number(value)>0)refreshTimer=setInterval(fetchPrices,Number(value)*60*1000);toast(currentLang==='en'?(Number(value)>0?'Refresh interval saved':'Automatic refresh disabled'):(Number(value)>0?'بازه به‌روزرسانی ذخیره شد':'به‌روزرسانی خودکار خاموش شد'))}
+function restoreBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const incoming=JSON.parse(reader.result);if(!incoming||!Array.isArray(incoming.transactions))throw new Error('bad');if(incoming.transactions.some(x=>!x||!['income','expense'].includes(x.type)||!Number.isFinite(Number(x.amount))||Number(x.amount)<0))throw new Error('invalid transactions');db={transactions:incoming.transactions,budget:Number(incoming.budget)||0,market:incoming.market||{}};save();toast('نسخه پشتیبان بازیابی شد');$('importFile').value=''}catch(e){toast('فایل پشتیبان معتبر نیست')}};reader.readAsText(file)}
+function resetApp(){if(confirm(currentLang==='en'?'Delete all transactions, budget and manually saved prices?':'تمام تراکنش‌ها، بودجه و قیمت‌های دستی پاک شوند؟')){db={transactions:[],budget:0,market:{},savings:[]};save();toast('اطلاعات برنامه پاک شد');closeSettings()}}
+function renderChart(){let now=new Date(),a=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1),s=db.transactions.filter(x=>{let q=new Date(x.id);return x.type==='expense'&&q.getMonth()===d.getMonth()&&q.getFullYear()===d.getFullYear()}).reduce((v,x)=>v+x.amount,0);a.push({label:d.toLocaleDateString(locale(),{month:'short'}),sum:s})}let max=Math.max(1,...a.map(x=>x.sum));$('chart').innerHTML=a.map(x=>`<div class="barwrap"><div class="bar" title="${fmt(x.sum)}" style="height:${Math.max(3,x.sum/max*85)}%"></div><div class="barlabel">${x.label}</div></div>`).join('')}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='hazineyar-backup.json';a.click();URL.revokeObjectURL(u);toast('نسخه پشتیبان آماده شد')}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2000)}
+const accentPalettes={
+ yellow:{main:'#ffe34d',deep:'#b98a00',glow:'rgba(255,227,77,.30)',soft:'#2b2408'},
+ green:{main:'#39f5a5',deep:'#07945c',glow:'rgba(57,245,165,.28)',soft:'#08291c'},
+ blue:{main:'#42baff',deep:'#0878c5',glow:'rgba(66,186,255,.30)',soft:'#081f32'}
+};
+function applyAccent(name){
+ name=accentPalettes[name]?name:'green';const c=accentPalettes[name],root=document.documentElement;
+ root.style.setProperty('--g',c.main);root.style.setProperty('--gold',c.main);root.style.setProperty('--accent',c.main);root.style.setProperty('--accent-deep',c.deep);root.style.setProperty('--accent-glow',c.glow);root.style.setProperty('--accent-soft',c.soft);
+ root.dataset.accent=name;document.querySelector('meta[name=theme-color]').setAttribute('content','#050505');localStorage.setItem('hazineyar_accent',name);
+ if($('accentColor'))$('accentColor').value=name;
+}
+const enMap={
+ 'هزینه‌یار':'HazineYar','مدیریت هوشمند دخل و خرج':'Smart income & expense manager',
+ 'تنظیمات':'Settings','پشتیبان':'Backup','مجموع درآمد':'Total income','مجموع هزینه':'Total expenses',
+ 'تراکنش‌ها':'Transactions','بودجه ماهانه':'Monthly budget','ثبت نشده':'Not set',
+ 'تراکنش‌های اخیر':'Recent transactions','پاک‌کردن همه':'Clear all','خریدهای ثبت‌شده':'Recorded purchases',
+ 'فهرست خریدها':'Purchase list','روند هزینه‌ها':'Expense trend','۶ ماه اخیر':'Last 6 months',
+ 'برنامه بودجه':'Budget planner','تنظیم بودجه':'Set budget','نرخ ارز و طلا':'Currency & gold rates',
+ 'به‌روزرسانی':'Refresh','تحلیل مالی هوشمند':'Smart financial analysis',
+ 'بر اساس تراکنش‌های ثبت‌شده':'Based on recorded transactions',
+ 'تنظیمات هزینه‌یار':'HazineYar settings','رنگ نئون برنامه':'Neon accent color','رنگ‌بندی نئون برنامه':'Neon accent color','پس‌زمینه همیشه مشکی می‌ماند؛ فقط رنگ تأکیدی و درخشش رابط تغییر می‌کند.':'The background stays black; only the accent color and glow change.',
+ 'زرد نئون':'Neon yellow','سبز نئون':'Neon green','آبی نئون':'Neon blue',
+ 'بازه به‌روزرسانی خودکار قیمت‌ها':'Automatic price refresh interval',
+ 'هر ۱۵ دقیقه':'Every 15 minutes','هر ۳۰ دقیقه':'Every 30 minutes','هر ۶۰ دقیقه':'Every 60 minutes',
+ 'فقط دستی':'Manual only','دریافت نسخه پشتیبان':'Download backup','بازیابی نسخه پشتیبان':'Restore backup',
+ 'پاک‌کردن همه اطلاعات':'Delete all data','نوع':'Type','درآمد':'Income','هزینه':'Expense',
+ 'مبلغ (تومان)':'Amount (Toman)','دسته‌بندی':'Category','توضیحات':'Notes',
+ 'ذخیره تراکنش':'Save transaction','ثبت پس‌انداز':'Add savings','عنوان پس‌انداز':'Savings title','مجموع پس‌انداز':'Total savings','پس‌اندازهای ثبت‌شده':'Recorded savings','افزودن پس‌انداز':'Add savings','هدف (اختیاری)':'Goal (optional)','مثلاً پس‌انداز ماهانه':'e.g. Monthly savings','مثلاً خرید لپ‌تاپ':'e.g. Buying a laptop','هنوز پس‌اندازی ثبت نکرده‌ای.':'No savings recorded yet.','پس‌انداز ثبت شد':'Savings saved','رکورد پس‌انداز حذف شد':'Savings entry deleted',
+ 'مثلاً کفش، نان، دفتر، هدفون...':'e.g. shoes, bread, notebook, headphones',
+ 'توضیحات (اختیاری)':'Notes (optional)','ثبت خرید':'Save purchase',
+ 'خوراک و سوپرمارکت':'Groceries','لباس و پوشاک':'Clothing','لوازم دیجیتال':'Electronics',
+ 'خانه و لوازم منزل':'Home & household','آموزش و کتاب':'Education & books',
+ 'بهداشت و مراقبت':'Health & personal care','حمل‌ونقل':'Transport','تفریح و سرگرمی':'Entertainment',
+ 'هدیه':'Gifts','قبض و خدمات':'Bills & services','سایر خریدها':'Other purchases',
+ 'حقوق و دستمزد':'Salary','خرید':'Shopping','خوراک':'Food','آموزش':'Education',
+ 'تفریح':'Entertainment','پس‌انداز':'Savings','سایر':'Other',
+ 'با ثبت چند تراکنش، تحلیل مالی نمایش داده می‌شود.':'Add transactions to see your financial analysis.',
+ 'هنوز خریدی ثبت نشده؛ از دکمه «ثبت خرید» شروع کن.':'No purchases yet. Start by adding a purchase.',
+ 'اطلاعات مالی در حافظه همین مرورگر ذخیره می‌شود. با پاک‌کردن داده‌های مرورگر ممکن است اطلاعات از دست برود؛ بهتر است گاهی نسخه پشتیبان بگیری.':'Your financial data is stored in this browser. Clearing browser data may erase it, so download backups regularly.',
+ 'موجودی خالص ثبت‌شده':'Recorded net balance',
+ 'مجموع درآمد منهای هزینه‌ها':'Total income minus expenses',
+ 'ثبت درآمد':'Add income',
+ 'ثبت هزینه':'Add expense',
+ 'بازار':'Market',
+ 'برنامه بودجه':'Budget planner',
+ 'تنظیم بودجه':'Set budget',
+ 'آخرین دریافت':'Last updated',
+ 'قیمت در دسترس نیست':'Price unavailable',
+ 'در حال دریافت قیمت‌ها…':'Fetching prices…',
+ 'در حال اتصال به منبع قیمت‌ها…':'Connecting to price source…',
+ 'آخرین دریافت:':'Last updated:',
+ 'تحلیل مالی هوشمند':'Smart financial analysis',
+ 'ارزیابی':'Assessment',
+ 'مجموع پس‌انداز':'Total savings','درآمد این ماه':'This month income',
+ 'هزینه این ماه':'This month expenses',
+ 'میانگین هزینه روزانه':'Average daily expense',
+ 'نرخ پس‌انداز ماه':'Monthly savings rate',
+ 'بیشترین دسته هزینه':'Top expense category',
+ 'مبلغ آن دسته':'Category total',
+ 'تراز این ماه':'This month balance',
+ 'تعداد تراکنش این ماه':'Transactions this month',
+ 'هنوز تراکنشی ثبت نکردی.':'No transactions yet.',
+ 'از دکمه‌های بالا شروع کن.':'Use the buttons above to get started.',
+ 'ثبت خرید':'Save purchase',
+ 'ثبت خرید جدید':'Add a purchase',
+ 'رنگ‌بندی نئون برنامه':'Neon accent theme',
+ 'زبان برنامه / Language':'App language / Language',
+ 'تنظیمات هزینه‌یار':'HazineYar settings',
+ 'فقط دستی':'Manual only',
+ 'دریافت نسخه پشتیبان':'Download backup',
+ 'بازیابی نسخه پشتیبان':'Restore backup',
+ 'پاک‌کردن همه اطلاعات':'Delete all data',
+ 'فارسی':'Persian',
+ 'English':'English',
+ 'زبان برنامه / Language':'App language / Language',
+ 'تومان':'toman',
+ 'ثبت خرید':'Add purchase',
+ 'ثبت خرید جدید':'Add a new purchase',
+ 'خریدهای ثبت‌شده':'Recorded purchases',
+ 'تراکنش‌های اخیر':'Recent transactions',
+ 'موجودی خالص ثبت‌شده':'Recorded net balance',
+ 'مجموع درآمد':'Total income',
+ 'مجموع هزینه':'Total expenses',
+ 'تراکنش‌ها':'Transactions',
+ 'بودجه ماهانه':'Monthly budget',
+ 'تنظیمات هزینه‌یار':'HazineYar settings',
+ 'رنگ‌بندی نئون برنامه':'Neon accent theme',
+ 'پس‌زمینه همیشه مشکی می‌ماند؛ فقط رنگ تأکیدی و درخشش رابط تغییر می‌کند.':'The background always stays black; only the accent color and glow change.',
+ 'بازار':'Market',
+ 'نرخ ارز و طلا':'Currency & gold rates',
+ 'دلار آمریکا':'US Dollar',
+ 'یورو':'Euro',
+ 'پوند انگلیس':'British Pound',
+ 'درهم امارات':'UAE Dirham',
+ 'طلای ۱۸ عیار':'18K Gold',
+ 'طلای ۲۴ عیار':'24K Gold',
+ 'سکه امامی':'Emami Coin',
+ 'بهار آزادی':'Bahar Azadi Coin',
+ 'نیم‌سکه':'Half Coin',
+ 'ربع‌سکه':'Quarter Coin',
+ 'دریافت نشد':'Unavailable',
+ 'قیمت در دسترس نیست':'Price unavailable',
+ '⚠ نرخ قدیمی':'⚠ Stale rate',
+ '● داده بازار':'● Market data',
+ 'نسبت به نرخ قبلی':'vs. previous quote',
+ 'بودجه ماهانه‌ات را مشخص کن.':'Set your monthly budget.',
+ 'از بودجه ماهانه عبور کرده‌ای.':'You exceeded your monthly budget.',
+ 'در محدوده بودجه ماهانه هستی.':'You are within your monthly budget.',
+ 'برای مقایسه دقیق‌تر، بودجه ماهانه را تنظیم کن.':'Set a monthly budget for a more useful comparison.',
+ 'از بودجه تعیین‌شده عبور کرده‌ای.':'You exceeded the set budget.',
+ 'باقی‌مانده:':'Remaining:',
+ 'مصرف شده':'used',
+ 'مجموع پس‌انداز':'Total savings','درآمد این ماه':'This month income',
+ 'هزینه این ماه':'This month expenses',
+ 'میانگین هزینه روزانه':'Average daily expense',
+ 'نرخ پس‌انداز ماه':'Monthly savings rate',
+ 'بیشترین دسته هزینه':'Top expense category',
+ 'مبلغ آن دسته':'Category total',
+ 'تراز این ماه':'This month balance',
+ 'تعداد تراکنش این ماه':'Transactions this month',
+ 'ارزیابی':'Assessment',
+ 'مجموع درآمد منهای هزینه‌ها':'Total income minus expenses',
+ 'ثبت تراکنش':'Add transaction',
+ 'ذخیره تراکنش':'Save transaction',
+ 'مبلغ معتبر وارد کن':'Enter a valid amount',
+ 'نام خرید را وارد کن':'Enter the purchase name',
+ 'تراکنش ذخیره شد':'Transaction saved',
+ 'خرید با موفقیت ثبت شد':'Purchase saved successfully',
+ 'حذف شد':'Deleted',
+ 'همه تراکنش‌ها پاک شوند؟':'Delete all transactions?',
+ 'بودجه ماهانه را به تومان وارد کن:':'Enter your monthly budget in toman:',
+ 'عدد معتبر وارد کن':'Enter a valid number',
+ 'بودجه ذخیره شد':'Budget saved',
+ 'نسخه پشتیبان آماده شد':'Backup is ready',
+ 'نسخه پشتیبان بازیابی شد':'Backup restored',
+ 'فایل پشتیبان معتبر نیست':'Invalid backup file',
+ 'اطلاعات برنامه پاک شد':'App data deleted',
+ 'تمام تراکنش‌ها، بودجه و قیمت‌های دستی پاک شوند؟':'Delete all transactions, budget and manually saved prices?',
+ 'در حال دریافت…':'Loading…',
+ 'در حال اتصال به منبع قیمت‌ها…':'Connecting to market data…',
+ 'آخرین دریافت:':'Last updated:',
+ 'قیمت‌ها دریافت شد':'Prices updated',
+ 'خوراک':'Food',
+ 'خوراک و سوپرمارکت':'Groceries',
+ 'لباس و پوشاک':'Clothing',
+ 'لوازم دیجیتال':'Electronics',
+ 'خانه و لوازم منزل':'Home & household',
+ 'آموزش و کتاب':'Education & books',
+ 'بهداشت و مراقبت':'Health & personal care',
+ 'حمل‌ونقل':'Transport',
+ 'تفریح':'Entertainment',
+ 'تفریح و سرگرمی':'Entertainment',
+ 'هدیه':'Gifts',
+ 'قبض و خدمات':'Bills & services',
+ 'سایر':'Other',
+ 'سایر خریدها':'Other purchases',
+ 'حقوق و دستمزد':'Salary',
+ 'خرید':'Shopping',
+ 'پس‌انداز':'Savings',
+ 'نوع':'Type',
+ 'دسته‌بندی':'Category',
+ 'توضیحات':'Notes',
+ 'مبلغ (تومان)':'Amount (toman)',
+ 'چی خریدی؟':'What did you buy?',
+ 'مثلاً کفش، نان، دفتر، هدفون...':'e.g. shoes, bread, notebook, headphones',
+ 'توضیحات (اختیاری)':'Notes (optional)',
+ 'دسته‌بندی خرید':'Purchase category',
+ 'فهرست خریدها':'Purchase list',
+ 'پاک‌کردن همه':'Clear all',
+ 'روند هزینه‌ها':'Expense trend',
+ '۶ ماه اخیر':'Last 6 months',
+ 'برنامه بودجه':'Budget planner',
+ 'تنظیم بودجه':'Set budget',
+ 'تحلیل مالی هوشمند':'Smart financial analysis',
+ 'بر اساس تراکنش‌های ثبت‌شده':'Based on recorded transactions',
+ 'با ثبت چند تراکنش، تحلیل مالی نمایش داده می‌شود.':'Add transactions to see your financial analysis.',
+ 'هنوز تراکنشی ثبت نکردی.':'No transactions yet.',
+ 'از دکمه‌های بالا شروع کن.':'Use the buttons above to get started.',
+ 'هنوز خریدی ثبت نشده؛ از دکمه «ثبت خرید» شروع کن.':'No purchases yet. Start by adding a purchase.',
+ 'اطلاعات مالی در حافظه همین مرورگر ذخیره می‌شود. با پاک‌کردن داده‌های مرورگر ممکن است اطلاعات از دست برود؛ بهتر است گاهی نسخه پشتیبان بگیری.':'Your financial data is stored in this browser. Clearing browser data may erase it, so download backups regularly.',
+ 'واحد قیمت‌ها تومان است.':'Prices are shown in toman.',
+ 'مدیریت هوشمند دخل و خرج':'Smart income & expense manager',
+ 'پشتیبان':'Backup',
+ 'ثبت نشده':'Not set',
+ 'درآمد':'Income',
+ 'هزینه':'Expense',
+ 'زرد نئون':'Neon yellow',
+ 'سبز نئون':'Neon green',
+ 'آبی نئون':'Neon blue',
+ 'بازه به‌روزرسانی خودکار قیمت‌ها':'Automatic market refresh interval',
+ 'هر ۱۵ دقیقه':'Every 15 minutes',
+ 'هر ۳۰ دقیقه':'Every 30 minutes',
+ 'هر ۶۰ دقیقه':'Every 60 minutes',
+ 'فقط دستی':'Manual only',
+ 'دریافت نسخه پشتیبان':'Download backup',
+ 'بازیابی نسخه پشتیبان':'Restore backup',
+ 'پاک‌کردن همه اطلاعات':'Delete all data',
+ 'این تحلیل فقط بر اساس تراکنش‌هایی است که در هزینه‌یار ثبت کرده‌ای؛ برای تصمیم‌گیری مالی مهم، اطلاعات را با وضعیت واقعی حسابت تطبیق بده.':'This analysis is based only on transactions recorded in HazineYar. Verify important financial information against your actual accounts.',
+ 'قیمت‌ها ممکن است با بازار لحظه‌ای اختلاف داشته باشند؛ پیش از هر تصمیمی آن‌ها را با منبع بازار تطبیق بده.':'Prices may differ from live market quotes. Verify them with a market source before making decisions.',
+ 'نرخ‌ها از داده‌های عمومی بازار ایران دریافت می‌شوند و معمولاً هر ۳۰ دقیقه به‌روزرسانی می‌شوند.':'Rates come from public Iranian market data and are generally updated every 30 minutes.',
+ 'منبع:':'Source:',
+ 'واحد قیمت‌ها تومان است.':'Prices are shown in toman.'
+};
+
+function translateText(value,en){
+ const entries=Object.entries(enMap).sort((a,b)=>b[0].length-a[0].length);
+ for(const [fa,eng] of entries){const from=en?fa:eng,to=en?eng:fa;if(value.includes(from))value=value.split(from).join(to)}
+ // Translate generic Persian digit percentages / punctuation is left intact.
+ return value;
+}
+function translateTree(root,en){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const before=n.nodeValue,after=translateText(before,en);if(after!==before)n.nodeValue=after});
+ const attrs=['placeholder','title','aria-label'];
+ const els=[];if(root.nodeType===1)els.push(root);if(root.querySelectorAll)els.push(...root.querySelectorAll('*'));
+ els.forEach(el=>attrs.forEach(a=>{if(el.hasAttribute?.(a)){const v=el.getAttribute(a),t=translateText(v,en);if(v!==t)el.setAttribute(a,t)}}));
+}
+function setLanguage(lang){
+ currentLang=lang==='en'?'en':'fa';localStorage.setItem('hazineyar_language',currentLang);
+ document.documentElement.lang=currentLang;document.documentElement.dir=currentLang==='en'?'ltr':'rtl';document.body.style.direction=currentLang==='en'?'ltr':'rtl';
+ document.querySelectorAll('.modalback .modal,.settings-list,.settings-list .field').forEach(el=>{el.style.direction=currentLang==='en'?'ltr':'rtl';el.style.textAlign=currentLang==='en'?'left':'right'});
+ translateTree(document.body,currentLang==='en');$('appLanguage').value=currentLang;
+ $('today').textContent=new Date().toLocaleDateString(locale(),{weekday:'long',month:'long',day:'numeric'});
+ render();renderMarket();
+}
+let languageObserver;
+function watchLanguage(){
+ if(languageObserver)languageObserver.disconnect();
+ languageObserver=new MutationObserver(records=>{const en=currentLang==='en';records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1||node.nodeType===3)translateTree(node,en)}));});
+ languageObserver.observe(document.body,{childList:true,subtree:true});
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('settingsModal').classList.contains('show'))closeSettings();else if($('savingModal').classList.contains('show'))closeSaving();else if($('savingModal').classList.contains('show'))closeSaving();else if($('modal').classList.contains('show'))closeForm()}});
+$('today').textContent=new Date().toLocaleDateString(locale(),{weekday:'long',month:'long',day:'numeric'});$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeForm()});$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings()});$('purchaseModal').addEventListener('click',e=>{if(e.target===$('purchaseModal'))closeSaving()});applyAccent(localStorage.getItem('hazineyar_accent')||'green');watchLanguage();render();setLanguage(localStorage.getItem('hazineyar_language')||'fa');fetchPrices();setRefreshInterval(localStorage.getItem('hazineyar_refresh_interval')||'30');
+</script></body></html>
