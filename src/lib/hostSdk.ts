@@ -1,4 +1,24 @@
-import type { HostContext, HostEnvironment, HostUserPreview } from '../types/app';
+export type HostEnvironment = 'android-webview' | 'desktop-webview' | 'web-iframe' | 'browser';
+
+export interface HostUserPreview {
+  id?: number;
+  firstName?: string;
+  lastName?: string;
+  username?: string;
+}
+
+export interface HostContext {
+  environment: HostEnvironment;
+  sdkAvailable: boolean;
+  hasInitData: boolean;
+  initDataRawLength: number;
+  authDateUnix: number | null;
+  authDateFresh: boolean | null;
+  platform: string;
+  colorScheme: 'light' | 'dark' | null;
+  userPreview: HostUserPreview | null;
+  themeAccent: string | null;
+}
 
 interface WebAppBackButton {
   isVisible?: boolean;
