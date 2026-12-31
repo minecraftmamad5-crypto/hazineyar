@@ -3,7 +3,6 @@ import type {
   AppLanguage,
   HazineTransaction,
   HazineYarDB,
-  LivePriceRow,
   SavingEntry,
   ThemeMode,
 } from './types';
@@ -12,20 +11,12 @@ export const STORAGE_KEYS = {
   db: 'hazineyar_data',
   themeMode: 'hazineyar_theme_mode',
   language: 'hazineyar_language',
-  refreshInterval: 'hazineyar_refresh_interval',
-  livePrices: 'hazineyar_live_prices',
-  priceUpdated: 'hazineyar_price_updated',
-  priceSource: 'hazineyar_price_source',
 } as const;
-
-export const VALID_REFRESH_INTERVALS = [15, 30, 60, 0] as const;
-export type RefreshIntervalMinutes = (typeof VALID_REFRESH_INTERVALS)[number];
 
 export const EMPTY_DB: HazineYarDB = {
   transactions: [],
   savings: [],
   budget: 0,
-  market: {},
 };
 
 const MIN_PLAUSIBLE_MS = 1_500_000_000_000;
@@ -94,22 +85,9 @@ function normalizeSaving(raw: unknown, fallbackIndex: number): SavingEntry | nul
   return { id, name, amount, goal, date, createdAt };
 }
 
-function normalizeMarketMap(raw: unknown): Record<string, number> {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
-  const result: Record<string, number> = {};
-  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
-    const key = sanitizePlainText(k, 40);
-    const num = Number(v);
-    if (key && Number.isFinite(num) && num >= 0 && num <= MAX_AMOUNT) {
-      result[key] = num;
-    }
-  }
-  return result;
-}
-
 function normalizeDB(raw: unknown): HazineYarDB {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    return { ...EMPTY_DB, market: {} };
+    return { ...EMPTY_DB };
   }
   const obj = raw as Record<string, unknown>;
 
@@ -134,17 +112,16 @@ function normalizeDB(raw: unknown): HazineYarDB {
     transactions,
     savings,
     budget,
-    market: normalizeMarketMap(obj.market),
   };
 }
 
 export function loadHazineYarDB(): HazineYarDB {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.db);
-    if (!raw) return { ...EMPTY_DB, market: {} };
+    if (!raw) return { ...EMPTY_DB };
     return normalizeDB(JSON.parse(raw));
   } catch {
-    return { ...EMPTY_DB, market: {} };
+    return { ...EMPTY_DB };
   }
 }
 
@@ -205,76 +182,6 @@ export function loadAppLanguage(): AppLanguage {
 export function saveAppLanguage(lang: AppLanguage): void {
   try {
     window.localStorage.setItem(STORAGE_KEYS.language, lang);
-  } catch {
-    // noop
-  }
-}
-
-export function loadRefreshInterval(): RefreshIntervalMinutes {
-  try {
-    const saved = Number(window.localStorage.getItem(STORAGE_KEYS.refreshInterval));
-    if (VALID_REFRESH_INTERVALS.includes(saved as RefreshIntervalMinutes)) {
-      return saved as RefreshIntervalMinutes;
-    }
-  } catch {
-    // noop
-  }
-  return 30;
-}
-
-export function saveRefreshInterval(minutes: RefreshIntervalMinutes): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEYS.refreshInterval, String(minutes));
-  } catch {
-    // noop
-  }
-}
-
-export interface CachedMarketState {
-  prices: Record<string, LivePriceRow>;
-  updatedAt: string;
-  source: string;
-}
-
-export function loadCachedMarket(): CachedMarketState {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEYS.livePrices);
-    const updatedAt = window.localStorage.getItem(STORAGE_KEYS.priceUpdated) || '';
-    const source = window.localStorage.getItem(STORAGE_KEYS.priceSource) || '';
-    if (!raw) return { prices: {}, updatedAt, source };
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return { prices: {}, updatedAt, source };
-    }
-    const prices: Record<string, LivePriceRow> = {};
-    for (const [sym, row] of Object.entries(parsed as Record<string, unknown>)) {
-      if (!row || typeof row !== 'object') continue;
-      const r = row as Record<string, unknown>;
-      const price = Number(r.price);
-      if (Number.isFinite(price) && price > 0) {
-        prices[sym] = {
-          symbol: sym,
-          price: Math.round(price),
-          stale: Boolean(r.stale),
-          change_pct:
-            typeof r.change_pct === 'number' && Number.isFinite(r.change_pct)
-              ? r.change_pct
-              : null,
-          source: typeof r.source === 'string' ? sanitizePlainText(r.source, 60) : source,
-        };
-      }
-    }
-    return { prices, updatedAt, source };
-  } catch {
-    return { prices: {}, updatedAt: '', source: '' };
-  }
-}
-
-export function saveCachedMarket(state: CachedMarketState): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEYS.livePrices, JSON.stringify(state.prices));
-    window.localStorage.setItem(STORAGE_KEYS.priceUpdated, state.updatedAt);
-    window.localStorage.setItem(STORAGE_KEYS.priceSource, state.source);
   } catch {
     // noop
   }

@@ -27,7 +27,6 @@
   --backdrop: rgba(20, 16, 12, 0.48);
   --toast-bg: #1c1917;
   --toast-text: #faf9f7;
-  --stale-text: #b45309;
 
   --accent: #ef7b1b;
   --accent-deep: #d45b0b;
@@ -67,7 +66,6 @@
   --backdrop: rgba(0, 0, 0, 0.78);
   --toast-bg: #191512;
   --toast-text: #faf6f2;
-  --stale-text: #fcd34d;
 
   --accent: #f38126;
   --accent-deep: #c7570d;

@@ -4,7 +4,6 @@ import {
   Download,
   Globe,
   Moon,
-  RefreshCw,
   ShieldAlert,
   Sun,
   Trash2,
@@ -13,11 +12,7 @@ import {
 } from 'lucide-react';
 import { detectSensitiveData, maskSensitiveTokens } from '../../lib/privacy';
 import { CATEGORY_OPTIONS, STRINGS } from '../../lib/hazineyar/i18n';
-import {
-  parseLocalizedNumericInput,
-  VALID_REFRESH_INTERVALS,
-  type RefreshIntervalMinutes,
-} from '../../lib/hazineyar/storage';
+import { parseLocalizedNumericInput } from '../../lib/hazineyar/storage';
 import type {
   AppLanguage,
   ThemeMode,
@@ -445,11 +440,9 @@ interface SettingsModalProps {
   open: boolean;
   lang: AppLanguage;
   themeMode: ThemeMode;
-  refreshInterval: RefreshIntervalMinutes;
   onClose: () => void;
   onChangeThemeMode: (mode: ThemeMode) => void;
   onChangeLanguage: (lang: AppLanguage) => void;
-  onChangeRefreshInterval: (minutes: RefreshIntervalMinutes) => void;
   onDownloadBackup: () => void;
   onRestoreFile: (file: File) => void;
   onRequestReset: () => void;
@@ -459,24 +452,15 @@ export function SettingsModal({
   open,
   lang,
   themeMode,
-  refreshInterval,
   onClose,
   onChangeThemeMode,
   onChangeLanguage,
-  onChangeRefreshInterval,
   onDownloadBackup,
   onRestoreFile,
   onRequestReset,
 }: SettingsModalProps) {
   const t = STRINGS[lang];
   const fileRef = useRef<HTMLInputElement>(null);
-
-  const intervalLabel = (m: RefreshIntervalMinutes) => {
-    if (m === 15) return t.min15;
-    if (m === 30) return t.min30;
-    if (m === 60) return t.min60;
-    return t.manualOnly;
-  };
 
   return (
     <ModalShell open={open} onClose={onClose} title={t.settingsTitle} closeLabel={t.close}>
@@ -540,29 +524,6 @@ export function SettingsModal({
             <option value="en" className="bg-[var(--select-bg)] text-[var(--text)]">
               English (LTR)
             </option>
-          </select>
-        </div>
-
-        {/* Refresh interval */}
-        <div>
-          <label
-            htmlFor="hy-refresh-select"
-            className="flex items-center gap-2 text-xs font-bold text-[var(--text)] mb-2"
-          >
-            <RefreshCw className="h-4 w-4 text-[var(--accent-text)]" />
-            <span>{t.refreshLabel}</span>
-          </label>
-          <select
-            id="hy-refresh-select"
-            value={refreshInterval}
-            onChange={(e) => onChangeRefreshInterval(Number(e.target.value) as RefreshIntervalMinutes)}
-            className="w-full min-h-[46px] rounded-xl px-3.5 text-sm font-medium hy-input cursor-pointer"
-          >
-            {VALID_REFRESH_INTERVALS.map((m) => (
-              <option key={m} value={m} className="bg-[var(--select-bg)] text-[var(--text)]">
-                {intervalLabel(m)}
-              </option>
-            ))}
           </select>
         </div>
 

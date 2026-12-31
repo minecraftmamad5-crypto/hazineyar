@@ -3,13 +3,10 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   BarChart3,
-  Coins,
   Download,
-  ExternalLink,
   Moon,
   PiggyBank,
   Plus,
-  RefreshCw,
   Settings,
   Sparkles,
   Sun,
@@ -32,38 +29,29 @@ import {
   formatShortMonth,
   formatTodayHeader,
   formatToman,
-  getLocale,
   localizeCategory,
   STRINGS,
 } from './lib/hazineyar/i18n';
-import { fetchLiveMarketRates, MARKET_ASSETS } from './lib/hazineyar/market';
 import {
   EMPTY_DB,
   loadAppLanguage,
-  loadCachedMarket,
   loadHazineYarDB,
-  loadRefreshInterval,
   loadThemeMode,
   parseValidatedHazineYarBackup,
   resolveCreatedAt,
   saveAppLanguage,
-  saveCachedMarket,
   saveHazineYarDB,
-  saveRefreshInterval,
   saveThemeMode,
-  type RefreshIntervalMinutes,
 } from './lib/hazineyar/storage';
 import type {
   AppLanguage,
   HazineTransaction,
   HazineYarDB,
-  LivePriceRow,
   SavingEntry,
   ThemeMode,
   TransactionType,
 } from './lib/hazineyar/types';
 import {
-  openSafeExternalLink,
   setBackButtonState,
   triggerHaptic,
   watchHostSdkReady,
@@ -94,17 +82,6 @@ export default function App() {
   const [db, setDb] = useState<HazineYarDB>(() => loadHazineYarDB());
   const [themeMode, setThemeMode] = useState<ThemeMode>(() => loadThemeMode());
   const [lang, setLang] = useState<AppLanguage>(() => loadAppLanguage());
-  const [refreshInterval, setRefreshInterval] = useState<RefreshIntervalMinutes>(() =>
-    loadRefreshInterval()
-  );
-
-  // Market state initialized from cache
-  const initialMarket = useMemo(() => loadCachedMarket(), []);
-  const [prices, setPrices] = useState<Record<string, LivePriceRow>>(initialMarket.prices);
-  const [priceUpdatedAt, setPriceUpdatedAt] = useState<string>(initialMarket.updatedAt);
-  const [priceSource, setPriceSource] = useState<string>(initialMarket.source);
-  const [marketLoading, setMarketLoading] = useState(false);
-  const [marketOffline, setMarketOffline] = useState(false);
 
   // UI state
   const [txFilter, setTxFilter] = useState<TxFilter>('all');
@@ -234,47 +211,6 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [anyModalOpen, closeTopModal]);
-
-  // Live market fetcher
-  const loadMarket = useCallback(async (manual = false) => {
-    setMarketLoading(true);
-    try {
-      const result = await fetchLiveMarketRates();
-      if (result) {
-        setPrices(result.prices);
-        setPriceUpdatedAt(result.updatedAt);
-        setPriceSource(result.source);
-        setMarketOffline(false);
-        saveCachedMarket(result);
-        setDb((prev) => {
-          const nextMarket: Record<string, number> = { ...prev.market };
-          for (const [sym, row] of Object.entries(result.prices)) {
-            nextMarket[sym] = row.price;
-          }
-          return { ...prev, market: nextMarket };
-        });
-        if (manual) triggerHaptic('success');
-      } else {
-        setMarketOffline(true);
-        if (manual) triggerHaptic('warning');
-      }
-    } finally {
-      setMarketLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadMarket(false);
-  }, [loadMarket]);
-
-  useEffect(() => {
-    if (!refreshInterval || refreshInterval <= 0) return;
-    const ms = refreshInterval * 60 * 1000;
-    const id = window.setInterval(() => {
-      void loadMarket(false);
-    }, ms);
-    return () => window.clearInterval(id);
-  }, [refreshInterval, loadMarket]);
 
   // Derived financial metrics (using createdAt instead of id!)
   const metrics = useMemo(() => {
@@ -496,7 +432,7 @@ export default function App() {
       setDb((prev) => ({ ...prev, transactions: [] }));
       showToast(t.toastAllCleared);
     } else if (confirmKind === 'resetAll') {
-      setDb({ ...EMPTY_DB, market: {} });
+      setDb({ ...EMPTY_DB });
       setSettingsModalOpen(false);
       showToast(t.toastAppReset);
     }
@@ -504,35 +440,18 @@ export default function App() {
     setConfirmKind(null);
   };
 
-  const handleChangeRefresh = (minutes: RefreshIntervalMinutes) => {
-    setRefreshInterval(minutes);
-    saveRefreshInterval(minutes);
-    showToast(minutes === 0 ? t.toastRefreshOff : t.toastRefreshSaved);
-  };
-
-  const marketStatusText = useMemo(() => {
-    if (marketLoading && Object.keys(prices).length === 0) return t.connecting;
-    if (marketOffline) {
-      if (priceUpdatedAt) {
-        const dt = new Date(priceUpdatedAt).toLocaleString(getLocale(lang));
-        return `${t.offlinePrices} (${t.lastSaved} ${dt})`;
-      }
-      return t.offlinePrices;
-    }
-    if (priceUpdatedAt) {
-      const dt = new Date(priceUpdatedAt).toLocaleString(getLocale(lang));
-      return `${t.updatedFrom} ${priceSource || t.marketData} • ${dt}`;
-    }
-    return t.connecting;
-  }, [marketLoading, marketOffline, priceSource, priceUpdatedAt, prices, lang, t]);
-
   return (
     <div className="min-h-dvh w-full max-w-[1220px] mx-auto px-4 sm:px-6 pt-safe pb-10">
       {/* Header */}
       <header className="flex flex-wrap items-center justify-between gap-3 py-3 sm:py-4">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="hy-logo flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl">
-            <Wallet className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.2]" />
+          <div className="hy-logo flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl overflow-hidden">
+            <img
+              src="./logo.jpg"
+              alt={t.brand}
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
           </div>
           <div className="min-w-0">
             <h1 className="text-lg sm:text-xl font-black tracking-tight text-[var(--text)] leading-tight truncate">
@@ -622,20 +541,10 @@ export default function App() {
               triggerHaptic('light');
               setSavingModalOpen(true);
             }}
-            className="min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-bold hy-btn-ghost cursor-pointer whitespace-nowrap"
+            className="col-span-2 sm:col-span-1 min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-bold hy-btn-ghost cursor-pointer whitespace-nowrap"
           >
             <PiggyBank className="h-4 w-4" />
             <span>{t.addSaving}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              document.getElementById('market')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-xl px-4 text-xs sm:text-sm font-bold hy-btn-ghost cursor-pointer whitespace-nowrap"
-          >
-            <Coins className="h-4 w-4" />
-            <span>{t.marketBtn}</span>
           </button>
         </div>
       </section>
@@ -936,101 +845,6 @@ export default function App() {
             )}
           </section>
 
-          {/* Live Currency & Gold/Coin Rates */}
-          <section id="market" className="hy-surface rounded-[22px] p-4 sm:p-5 scroll-mt-4">
-            <div className="flex items-center justify-between gap-2.5 mb-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <Coins className="h-5 w-5 text-[var(--accent-text)] shrink-0" />
-                <h2 className="text-base font-extrabold text-[var(--text)] truncate">
-                  {t.marketTitle}
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => void loadMarket(true)}
-                disabled={marketLoading}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-bold hy-btn-ghost disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <RefreshCw className={`h-3.5 w-3.5 ${marketLoading ? 'animate-spin' : ''}`} />
-                <span>{marketLoading ? t.loading : t.refresh}</span>
-              </button>
-            </div>
-
-            <p className="text-[11px] text-[var(--muted)] leading-relaxed mb-3.5">
-              {marketStatusText}
-            </p>
-
-            <div className="grid grid-cols-2 gap-2.5">
-              {MARKET_ASSETS.map((asset) => {
-                const row = prices[asset.symbol];
-                const hasPrice = Boolean(row && row.price > 0);
-                const change = row?.change_pct ?? null;
-                const up = change !== null && change > 0;
-                const down = change !== null && change < 0;
-
-                return (
-                  <div
-                    key={asset.symbol}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3 hover:border-[var(--accent-border-strong)] transition-colors flex flex-col justify-between min-h-[96px]"
-                  >
-                    <div className="flex items-start justify-between gap-1.5">
-                      <span className="text-xs font-bold text-[var(--text)] leading-snug">
-                        {lang === 'en' ? asset.nameEn : asset.nameFa}
-                      </span>
-                      {row?.stale && (
-                        <span className="text-[10px] font-semibold text-[var(--stale-text)] shrink-0">
-                          {t.staleRate}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-2">
-                      <p
-                        dir="ltr"
-                        className={`text-sm font-black tabular-nums ${
-                          hasPrice ? 'text-[var(--text)]' : 'text-[var(--muted)]'
-                        }`}
-                      >
-                        {hasPrice ? formatNumberLocale(row.price, lang) : '—'}
-                      </p>
-                      <div className="flex items-center justify-between gap-1 mt-0.5">
-                        <span className="text-[10px] text-[var(--muted)]">
-                          {hasPrice ? (lang === 'en' ? 'toman' : 'تومان') : t.priceUnavailable}
-                        </span>
-                        {change !== null && (
-                          <span
-                            dir="ltr"
-                            className={`text-[10px] font-bold tabular-nums inline-flex items-center gap-0.5 ${
-                              up
-                                ? 'text-[var(--success)]'
-                                : down
-                                  ? 'text-[var(--danger)]'
-                                  : 'text-[var(--muted)]'
-                            }`}
-                          >
-                            {up ? '▲' : down ? '▼' : '•'} {Math.abs(change).toFixed(2)}%
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-3.5 rounded-xl bg-[var(--surface-inset)] border border-[var(--border-subtle)] p-3 text-[11px] leading-relaxed text-[var(--muted)] space-y-1.5">
-              <p>{t.marketNote}</p>
-              <button
-                type="button"
-                onClick={() => openSafeExternalLink('https://iran-market.github.io/docs/')}
-                className="inline-flex items-center gap-1 font-bold text-[var(--accent-text)] hover:underline cursor-pointer"
-              >
-                <span>{t.sourceLabel} Iran Market Data</span>
-                <ExternalLink className="h-3 w-3" />
-              </button>
-            </div>
-          </section>
-
           {/* Smart Financial Analysis */}
           <section className="hy-surface rounded-[22px] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -1155,14 +969,12 @@ export default function App() {
         open={settingsModalOpen}
         lang={lang}
         themeMode={themeMode}
-        refreshInterval={refreshInterval}
         onClose={() => setSettingsModalOpen(false)}
         onChangeThemeMode={(next) => {
           setThemeMode(next);
           triggerHaptic('light');
         }}
         onChangeLanguage={(next) => setLang(next)}
-        onChangeRefreshInterval={handleChangeRefresh}
         onDownloadBackup={handleDownloadBackup}
         onRestoreFile={handleRestoreFile}
         onRequestReset={() => setConfirmKind('resetAll')}
